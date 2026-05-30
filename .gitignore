@@ -17,3 +17,7 @@ php.ini
 
 # Node (if added later)
 node_modules/
+
+# Large video files (deploy separately via FTP/SFTP)
+video/*.mp4
+video/*.mov

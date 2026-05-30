@@ -1,518 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- ================== Basics =================== -->
-  <title>Project 2 Col v1</title>
   <meta charset="utf-8">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-  <!-- ================== Font =================== -->
-  <link rel="stylesheet" type="text/css" href="font/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" type="text/css" href="font/mdi-font/css/material-design-iconic-font.min.css">
-  <!-- ================== Vendor CSS =================== -->
-  <link rel="stylesheet" type="text/css" href="vendor/bootstrap4/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="vendor/owl-carousel/animate.css">
-  <link rel="stylesheet" type="text/css" href="vendor/owl-carousel/owl.carousel.min.css">
-  <link rel="stylesheet" type="text/css" href="vendor/owl-carousel/owl.theme.default.min.css">
-  <!-- Main CSS -->
-  <link rel="stylesheet" type="text/css" href="css/font.css">
-  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | The Floor Doctor</title>
+  <meta name="description" content="Browse our portfolio of completed flooring projects - hardwood, tile, vinyl, and more.">
+  <link rel="icon" type="image/x-icon" href="img/formlogo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-new.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0 40px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      background: transparent;
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--red-accent);
+      color: var(--red-accent);
+      background: rgba(196, 30, 58, 0.05);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.7);
+    }
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 25px;
+      background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover .caption {
+      transform: translateY(0);
+    }
+    .caption h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .caption p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y9HRT7QTN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-9Y9HRT7QTN');
-</script>
-
 <body>
-  <!-- Page Loader -->
-  <div id="page-loader">
-    <div class="page-loader__inner">
-        <div class="page-loader__spin"></div>
-    </div>
-  </div>
-  <!-- End Page Loader -->
-  <!-- Tracking tag. Place in the <body> section of webpage -->
-<!-- Privacy policy at http://tag.brandcdn.com/privacy -->
-<script type="text/javascript" src="//tag.brandcdn.com/autoscript/thefloordoctor_vgxsvmqwmtzzm2m9/The_Floor_Doctor.js"></script>
-  <!-- Page Wrap -->
-  <div class="page-wrap">
-    <!-- Header Stick -->
-    <header class="header-stick">
-      <div class="container clearfix">
-        <h1 class="logo pull-left">
-          <a href="index.html">
-            <img alt="Logo" src="img/logo-black.svg">
-          </a>
-        </h1>
-        <nav class="menu-desktop pull-right">
-          <ul class="ul--inline ul--no-style">
-            <li class="li-has-sub">
-              <a href="index.html">
-                Home
-              </a>
-              <ul class="sub-menu ul--no-style">
-                </li>
-              </ul>
-            <li class="li-has-sub">
-              <a href="service-list.html">
-                Services
-              </a>
-              <ul class="sub-menu ul--no-style">
-              </ul>
-            </li>
-            <li class="li-has-sub">
-              <a href="about-us.html">
-              About Us
-              </a>
-            </li>
-            <li>
-              <a href="contact.html">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <!-- End Header Stick -->
-    <!-- Header Desktop -->
-    <header class="header-desktop header1">
-      <div class="container clearfix">
-        <h1 class="logo pull-left">
-          <a href="index.html">
-            <img alt="logo" src="img/logo-black.svg">
-          </a>
-        </h1>
-        <nav class="menu-desktop menu-desktop--show pull-right">
-          <ul class="ul--inline ul--no-style">
-            <li class="li-has-sub">
-              <a href="index.html">
-                Home
-              </a>
-              <ul class="sub-menu ul--no-style">
 
-              </ul>
-            </li>
-
-            <li class="li-has-sub">
-              <a href="service-list.html">
-                Services
-              </a>
-              <ul class="sub-menu ul--no-style">
-                <li>
-                  <a href="service-list.html">
-                    Services List
-                  </a>
-                </li>
-              </ul>
-            </li>
-            <li class="li-has-sub">
-              <a href="about-us.html">
-              About Us
-              </a>
-            </li>
-
-            <li>
-              <a href="contact.html">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <!-- End Header Desktop -->
-    <!-- Menu Canvas -->
-    <div id="menu-canvas" class="menu-canvas--hidden">
-      <div class="menu-canvas__inner">
-        <div class="close-menu-canvas">
-          <i class="zmdi zmdi-close" id="btn-close"></i>
-        </div>
-        <h1 class="logo">
-          <a href="index.html">
-            <img alt="Logo" src="img/logo-white.png">
-          </a>
-        </h1>
-
-        <div class="menu-canvas-slide">
-          <div class="menu-canvas__image">
-            <div id="sync1" class="owl-carousel owl-theme">
-              <div class="item">
-                <img alt="Project 1" src="img/item-menu-canvas-01.jpg">
-              </div>
-              <div class="item">
-                <img alt="Project 2" src="img/item-menu-canvas-02.jpg">
-              </div>
-            </div>
-          </div>
-
-          <div id="sync2" class="owl-carousel owl-theme">
-            <p class="item menu-canvas__detail">
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque la udantium
-            </p>
-            <p class="item menu-canvas__detail">
-              Loren son perspiciatis unde omgi iste natus error sit voluptmen accusantium doloremque la udantium
-            </p>
-          </div>
-
-        </div>
-        <div class="social">
-          <a href="" class="social__item">
-            <i class="zmdi zmdi-facebook"></i>
-          </a>
-          <a href="" class="social__item">
-            <i class="zmdi zmdi-dribbble"></i>
-          </a>
-          <a href="" class="social__item">
-            <i class="zmdi zmdi-google"></i>
-          </a>
-          <a href="" class="social__item">
-            <i class="zmdi zmdi-twitter"></i>
-          </a>
-          <a href="" class="social__item">
-            <i class="zmdi zmdi-instagram"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-    <!-- End Menu Canvas -->
-    <!-- Header Mobile -->
-    <header class="header-mobile">
-      <div class="container clearfix">
-        <h1 class="logo pull-left">
-          <a href="index.html">
-            <img alt="Logo" src="img/logo-black.svg">
-          </a>
-        </h1>
-        <a class="menu-mobile__button">
-          <i class="fa fa-bars"></i>
-        </a>
-        <nav class="menu-mobile hidden">
-          <ul class="ul--no-style">
-            <li>
-              <a href="index.html">
-                Home
-              </a>
-
-            </li>
-            <li>
-
-            <li>
-              <a href="service-list.html">
-                Services
-              </a>
-            </li>
-              <li>
-                <a href="about-us.html">
-                  About Us
-                </a>
-              <a href="contact.html">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <!-- End Header Mobile -->
-
-
-    <!-- Navigation -->
-    <section class="navigation">
-      <div class="parallax parallax--ser-li">
-        <div class="container clearfix">
-          <div class="row">
-            <div class="col-md-12">
-              <h2>
-                Our Flooring Services in Kingman, AZ
-              </h2><br>
-              <br><h5>
-                At The Floor Doctor, we offer a comprehensive range <br>of flooring solutions to enhance your home or business.
-              </h5>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Navigation -->
-    <!-- Project 1 -->
-    <section class="project1">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div id="filter-wrap">
-              <ul id="filter" class="ul--no-style ul--inline">
-                <li class="active">
-                  <span data-filter="*">All</span>
-                </li>
-                <li>
-                  <span data-filter=".agency">Carpet</span>
-                </li>
-                <li>
-                  <span data-filter=".ecomer">Laminate</span>
-                </li>
-                <li>
-                  <span data-filter=".resident">Vinyl Plank</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div id="isotope-grid" class="project--hover clearfix">
-          <div class="col-md-6 col-sm-12 item agency">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 1" src="img/pro-09.png">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Carpet 01
-                    </h2>
-                    <p class="cat-name">
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item ecomer">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 2" src="img/pro-10.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Laminate 01
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item resident">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 3" src="img/pro-11.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Vinyl Plank 01
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item ecomer">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 4" src="img/pro-12.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Laminate 02
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item agency">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 5" src="img/pro-13.png">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Carpet 02
-                    </h2>
-                    <p class="cat-name">
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item ecomer">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 6" src="img/pro-14.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Laminate 03
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item resident">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 7" src="img/pro-15.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Vinyl Plank 02
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item agency">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 8" src="img/pro-16.png">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Carpet 03
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-12 item resident">
-            <div class="project__item">
-              <div class="pro__img">
-                <img alt="Project 9" src="img/pro-17.jpg">
-                <a href="" class="pro-link">
-                  <div class="pro-info pro-info--darker">
-                    <h2 class="company">
-                      Vinyl Plank 03
-                    </h2>
-                    <p class="cat-name">
-                      <em>
-                      </em>
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- End Pro Grid -->
-        <!-- </div> -->
-        <!-- End Row -->
-        <div class="see-more">
-          <a href="" class="au-btn au-btn--pill au-btn--yellow au-btn--big au-btn--white">
-            Load more
-          </a>
-        </div>
-      </div>
-
-
-    </section>
-    <!-- End Project 1 -->
-    <!-- Footer -->
-    <footer class="footer-2">
-      <footer class="footer-2">
-        <div class="overlay overlay--dark">
-        </div>
-        <div class="parallax parallax--footer">
-          <div class="container">
-            <div class="row justify-content-center">
-              <div class="col-lg-7 col-md-9 col-sm-12">
-                <h1>
-                  <a href="">
-                    <img alt="Logo" src="img/formlogo.svg">
-                  </a>
-                </h1>
-
-
-                <div class="container">
-    <form target="_blank" action="https://formsubmit.co/thefloordoctor@yahoo.com" method="POST">
-      <div class="form-group">
-        <div class="form-row">
-          <div class="col">
-            <input type="text" name="name" class="form-control" placeholder="Full Name" required>
-          </div>
-          <div class="col">
-            <input type="email" name="email" class="form-control" placeholder="Email Address" required>
-          </div>
-        </div>
-      </div>
-      <div class="form-group">
-        <textarea placeholder="Please specify the area where you would like to install flooring and the type of flooring you're interested in." class="form-control" name="message" rows="10" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-lg btn-dark btn-block">Submit Request</button>
-    </form>
-
-
-              </div>
-            </div>
-          </div>
-        </div>
-    </footer>
-    <!-- End Footer -->
-    <!-- Copyright -->
-    <section class="copyright">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            Copyright © 2026 Web Design by MCByrneDesigns.com
-           All rights reserved
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Copyright -->
-    <!-- Back to top -->
-    <a href="" id="btn-to-top">
-      <i class="fa fa-chevron-up"></i>
+  <!-- Navigation -->
+  <header class="nav-header" id="navHeader">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo-black.svg" alt="The Floor Doctor">
     </a>
-    <!-- End Back to top -->
-  </div>
-  <!-- End Page Wrap -->
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="service-list.html">Services</a></li>
+      <li><a href="project-2col-v1.html" class="active">Projects</a></li>
+      <li><a href="about-us.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger-wrap">
+      <label>
+        <input type="checkbox" id="menuToggle">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="30" />
+          <path class="line--1" d="M0 40h62c13 0 6 28-4 18L35 35" />
+          <path class="line--2" d="M0 50h70" />
+          <path class="line--3" d="M0 60h62c13 0 6-28-4-18L35 65" />
+        </svg>
+      </label>
+    </div>
+  </header>
 
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="service-list.html">Services</a>
+    <a href="project-2col-v1.html">Projects</a>
+    <a href="about-us.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 
+  <!-- Page Header -->
+  <section style="padding-top: 160px; padding-bottom: 0;">
+    <div class="container">
+      <span class="section-tag">Portfolio</span>
+      <h1 class="section-title">Our Projects</h1>
+      <p class="section-desc">Explore our recent work across residential and commercial flooring installations.</p>
 
-  <!-- =================== PLUGIN JS ==================== -->
-  <script src="vendor/jquery-3.2.1.min.js" type="text/javascript"></script>
-  <script src="vendor/bootstrap4/popper.min.js" type="text/javascript"></script>
-  <script src="vendor/bootstrap4/bootstrap.min.js" type="text/javascript"></script>
-  <script src="vendor/isotope/isotope.pkgd.min.js" type="text/javascript"></script>
-  <script src="vendor/owl-carousel/owl.carousel.min.js" type="text/javascript"></script>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hardwood">Hardwood</button>
+        <button class="filter-btn" data-filter="tile">Tile & Stone</button>
+        <button class="filter-btn" data-filter="vinyl">Vinyl</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+      </div>
+    </div>
+  </section>
 
-  <!-- =================== CUSTOM JS ==================== -->
-  <script type="text/javascript" src="js/main.js"></script>
-  <script type="text/javascript" src="js/isotope-custom.js"></script>
+  <!-- Gallery -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img src="img/latest_project_010.webp" alt="Hardwood Installation">
+          <div class="caption">
+            <h4>Hardwood Installation</h4>
+            <p>Residential - Oak Hardwood</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img src="img/latest_project_020.webp" alt="Tile Project">
+          <div class="caption">
+            <h4>Kitchen Tile Renovation</h4>
+            <p>Residential - Porcelain Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="commercial">
+          <img src="img/latest_project_030.webp" alt="Commercial">
+          <div class="caption">
+            <h4>Office Complex</h4>
+            <p>Commercial - Luxury Vinyl</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img src="img/latest_project_03_10.webp" alt="Hardwood Project">
+          <div class="caption">
+            <h4>Living Room Refinish</h4>
+            <p>Residential - Walnut Hardwood</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl">
+          <img src="img/latest_project_050.webp" alt="Vinyl Project">
+          <div class="caption">
+            <h4>Modern Vinyl Plank</h4>
+            <p>Residential - LVP Installation</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img src="img/latest_project_05_10.webp" alt="Tile Work">
+          <div class="caption">
+            <h4>Bathroom Stone</h4>
+            <p>Residential - Natural Stone</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl">
+          <img src="img/latest_project_05_20.webp" alt="Vinyl Project">
+          <div class="caption">
+            <h4>Basement Transformation</h4>
+            <p>Residential - Waterproof LVP</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="commercial">
+          <img src="img/latest_project_05_30.webp" alt="Commercial">
+          <div class="caption">
+            <h4>Restaurant Flooring</h4>
+            <p>Commercial - Ceramic Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img src="img/pro-10.jpg" alt="Pro Project">
+          <div class="caption">
+            <h4>Whole Home Hardwood</h4>
+            <p>Residential - Engineered Wood</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="border-top: 1px solid var(--border-glass);">
+    <div class="container text-center">
+      <h2 class="section-title">Like What You See?</h2>
+      <p class="section-desc mx-auto" style="margin-bottom: 40px;">Let's discuss your project and make your flooring vision a reality.</p>
+      <button class="btn-cta" onclick="window.location.href='contact.html'">
+        <span>Start Your Project</span>
+        <svg viewBox="0 0 13 12"><polyline points="2,7.1 6.5,11.1 11,7.1"/><line x1="6.5" y1="1.2" x2="6.5" y2="10.3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="img/logo-black.svg" alt="The Floor Doctor" style="filter: brightness(0) invert(1); height: 35px;">
+          </a>
+          <p>Professional flooring services with over 15 years of experience.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="service-list.html">Installation</a></li>
+            <li><a href="service-list.html">Repair</a></li>
+            <li><a href="service-list.html">Maintenance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="project-2col-v1.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+14805551234">(480) 555-1234</a></li>
+            <li><a href="mailto:info@thefloordoctor.co">info@thefloordoctor.co</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Floor Doctor. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Project filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+            item.style.opacity = '1';
+          } else {
+            item.style.opacity = '0';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+  </script>
 </body>
-
 </html>
