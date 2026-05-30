@@ -80,10 +80,29 @@ img {
   border-bottom: 1px solid var(--border-glass);
 }
 
+.nav-logo {
+  display: flex;
+  align-items: center;
+  padding: 8px 18px 8px 14px;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(196, 30, 58, 0.4);
+  border-left: 3px solid var(--red-accent);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nav-logo:hover {
+  border-color: rgba(196, 30, 58, 0.7);
+  background: rgba(196, 30, 58, 0.08);
+  box-shadow: 0 4px 24px rgba(196, 30, 58, 0.2);
+}
+
 .nav-logo img {
-  height: 40px;
+  height: 44px;
   width: auto;
   filter: brightness(0) invert(1);
+  transition: filter 0.3s ease;
 }
 
 .nav-links {
