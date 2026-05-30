@@ -3,50 +3,95 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================
   // HERO VIDEO CAROUSEL (2x speed)
   // ============================================
-  const videos = document.querySelectorAll('.hero-video');
+  const allVideos = Array.from(document.querySelectorAll('.hero-video'));
   const progressContainer = document.getElementById('heroProgress');
+  let playableVideos = [];
   let currentVideo = 0;
   let videoTimer = null;
   const VIDEO_DURATION = 5000;
 
-  if (videos.length > 0 && progressContainer) {
-    videos.forEach((_, i) => {
-      const dot = document.createElement('div');
-      dot.className = 'hero-progress-dot';
-      dot.innerHTML = '<div class="fill"></div>';
-      dot.addEventListener('click', () => switchVideo(i));
-      progressContainer.appendChild(dot);
-    });
+  if (allVideos.length > 0 && progressContainer) {
+
+    function buildProgress() {
+      progressContainer.innerHTML = '';
+      playableVideos.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'hero-progress-dot';
+        dot.innerHTML = '<div class="fill"></div>';
+        dot.addEventListener('click', () => switchVideo(i));
+        progressContainer.appendChild(dot);
+      });
+    }
 
     function switchVideo(index) {
       clearTimeout(videoTimer);
-      videos[currentVideo].classList.remove('active');
-      videos[currentVideo].pause();
+      if (playableVideos.length === 0) return;
+
+      playableVideos[currentVideo].classList.remove('active');
+      playableVideos[currentVideo].pause();
 
       const dots = progressContainer.querySelectorAll('.hero-progress-dot');
-      dots[currentVideo].classList.remove('active');
+      if (dots[currentVideo]) dots[currentVideo].classList.remove('active');
 
-      currentVideo = index;
-      const vid = videos[currentVideo];
+      currentVideo = index % playableVideos.length;
+      const vid = playableVideos[currentVideo];
       vid.currentTime = 0;
       vid.playbackRate = 2.0;
       vid.classList.add('active');
-      vid.play().catch(() => {});
+      vid.play().catch(() => nextVideo());
 
-      dots[currentVideo].classList.add('active');
+      if (dots[currentVideo]) dots[currentVideo].classList.add('active');
       videoTimer = setTimeout(nextVideo, VIDEO_DURATION);
     }
 
     function nextVideo() {
-      switchVideo((currentVideo + 1) % videos.length);
+      switchVideo((currentVideo + 1) % playableVideos.length);
     }
 
     function initHeroVideos() {
-      const firstVid = videos[0];
+      let loadChecks = 0;
+      const totalVideos = allVideos.length;
+
+      allVideos.forEach((vid, i) => {
+        vid.classList.remove('active');
+
+        const checkReady = () => {
+          loadChecks++;
+          if (loadChecks === totalVideos) startCarousel();
+        };
+
+        vid.addEventListener('canplay', () => {
+          if (!playableVideos.includes(vid)) playableVideos.push(vid);
+          checkReady();
+        }, { once: true });
+
+        vid.addEventListener('error', () => {
+          checkReady();
+        }, { once: true });
+
+        vid.load();
+      });
+
+      setTimeout(() => {
+        if (playableVideos.length === 0) {
+          playableVideos = allVideos.filter(v => v.readyState >= 1);
+          if (playableVideos.length === 0) playableVideos = [allVideos[0]];
+        }
+        startCarousel();
+      }, 3000);
+    }
+
+    function startCarousel() {
+      if (playableVideos.length === 0) {
+        playableVideos = [allVideos[0]];
+      }
+      buildProgress();
+      const firstVid = playableVideos[0];
       firstVid.playbackRate = 2.0;
+      firstVid.classList.add('active');
       firstVid.play().catch(() => {});
       const dots = progressContainer.querySelectorAll('.hero-progress-dot');
-      dots[0].classList.add('active');
+      if (dots[0]) dots[0].classList.add('active');
       videoTimer = setTimeout(nextVideo, VIDEO_DURATION);
     }
 
