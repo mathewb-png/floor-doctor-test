@@ -18,6 +18,7 @@ php.ini
 # Node (if added later)
 node_modules/
 
-# Large video files (deploy separately via FTP/SFTP)
-video/*.mp4
+# Ignore raw/unoptimized uploads only (hero clips in video/ are deployed)
 video/*.mov
+video/*_3840x2160*
+video/*_4096x2160*

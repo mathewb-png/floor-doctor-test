@@ -14,11 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function buildProgress() {
       progressContainer.innerHTML = '';
-      playableVideos.forEach((_, i) => {
+      allVideos.forEach((_, i) => {
         const dot = document.createElement('div');
         dot.className = 'hero-progress-dot';
         dot.innerHTML = '<div class="fill"></div>';
-        dot.addEventListener('click', () => switchVideo(i));
+        dot.addEventListener('click', () => {
+          if (playableVideos[i]) switchVideo(i);
+        });
         progressContainer.appendChild(dot);
       });
     }
@@ -27,14 +29,22 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(videoTimer);
       if (playableVideos.length === 0) return;
 
-      playableVideos[currentVideo].classList.remove('active');
-      playableVideos[currentVideo].pause();
+      var prevIndex = currentVideo;
+      if (playableVideos[prevIndex]) {
+        playableVideos[prevIndex].classList.remove('active');
+        playableVideos[prevIndex].pause();
+      }
 
       const dots = progressContainer.querySelectorAll('.hero-progress-dot');
-      if (dots[currentVideo]) dots[currentVideo].classList.remove('active');
+      dots.forEach(d => d.classList.remove('active'));
 
-      currentVideo = index % playableVideos.length;
-      const vid = playableVideos[currentVideo];
+      currentVideo = index % allVideos.length;
+
+      if (!playableVideos[currentVideo]) {
+        currentVideo = (currentVideo + 1) % allVideos.length;
+      }
+
+      const vid = playableVideos[currentVideo] || allVideos[currentVideo];
       vid.currentTime = 0;
       vid.playbackRate = 2.0;
       vid.classList.add('active');
@@ -45,48 +55,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function nextVideo() {
-      switchVideo((currentVideo + 1) % playableVideos.length);
+      var next = (currentVideo + 1) % allVideos.length;
+      switchVideo(next);
     }
 
     function initHeroVideos() {
-      let loadChecks = 0;
-      const totalVideos = allVideos.length;
+      buildProgress();
+      allVideos.forEach(vid => vid.classList.remove('active'));
 
       allVideos.forEach((vid, i) => {
-        vid.classList.remove('active');
-
-        const checkReady = () => {
-          loadChecks++;
-          if (loadChecks === totalVideos) startCarousel();
-        };
-
-        vid.addEventListener('canplay', () => {
-          if (!playableVideos.includes(vid)) playableVideos.push(vid);
-          checkReady();
+        vid.addEventListener('canplay', function() {
+          if (!playableVideos[i]) playableVideos[i] = vid;
         }, { once: true });
-
-        vid.addEventListener('error', () => {
-          checkReady();
-        }, { once: true });
-
-        vid.load();
       });
 
-      setTimeout(() => {
-        if (playableVideos.length === 0) {
-          playableVideos = allVideos.filter(v => v.readyState >= 1);
-          if (playableVideos.length === 0) playableVideos = [allVideos[0]];
-        }
+      var firstVid = allVideos[0];
+      firstVid.addEventListener('canplay', function() {
+        playableVideos[0] = firstVid;
         startCarousel();
-      }, 3000);
+      }, { once: true });
+
+      firstVid.addEventListener('error', function() {
+        playableVideos[0] = firstVid;
+        startCarousel();
+      }, { once: true });
+
+      firstVid.load();
+
+      allVideos.slice(1).forEach(function(vid, i) {
+        setTimeout(function() { vid.load(); }, (i + 1) * 800);
+      });
+
+      setTimeout(function() {
+        if (playableVideos.length === 0) {
+          playableVideos[0] = firstVid;
+          startCarousel();
+        }
+      }, 2000);
     }
 
     function startCarousel() {
-      if (playableVideos.length === 0) {
-        playableVideos = [allVideos[0]];
-      }
-      buildProgress();
-      const firstVid = playableVideos[0];
+      var firstVid = allVideos[0];
       firstVid.playbackRate = 2.0;
       firstVid.classList.add('active');
       firstVid.play().catch(() => {});
@@ -183,11 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function animateCounter(el, target) {
     const duration = 2000;
     const start = performance.now();
+    const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
 
     function update(now) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(eased * target) + '+';
+      el.textContent = Math.floor(eased * target) + suffix;
       if (progress < 1) requestAnimationFrame(update);
     }
 
