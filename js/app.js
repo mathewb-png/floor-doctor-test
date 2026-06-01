@@ -1,5 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  var isMobile = window.matchMedia('(max-width: 768px)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var isSlowConnection = conn && (
+    conn.saveData ||
+    conn.effectiveType === 'slow-2g' ||
+    conn.effectiveType === '2g' ||
+    conn.effectiveType === '3g'
+  );
+
   // ============================================
   // HERO VIDEO CAROUSEL (2x speed)
   // ============================================
@@ -8,16 +17,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let playableVideos = [];
   let currentVideo = 0;
   let videoTimer = null;
-  const VIDEO_DURATION = 5000;
+  const VIDEO_DURATION = isSlowConnection ? 6000 : 5000;
+  const lazyLoadDelay = isMobile || isSlowConnection ? 2500 : 800;
+  const maxLazyVideos = isMobile || isSlowConnection ? 3 : allVideos.length - 1;
 
   if (allVideos.length > 0 && progressContainer) {
 
     function buildProgress() {
       progressContainer.innerHTML = '';
       allVideos.forEach((_, i) => {
-        const dot = document.createElement('div');
+        const dot = document.createElement('button');
+        dot.type = 'button';
         dot.className = 'hero-progress-dot';
-        dot.innerHTML = '<div class="fill"></div>';
+        dot.setAttribute('aria-label', 'Show slide ' + (i + 1) + ' of ' + allVideos.length);
+        dot.setAttribute('aria-pressed', 'false');
+        dot.innerHTML = '<span class="hero-progress-dot__bar" aria-hidden="true"><span class="fill"></span></span>';
         dot.addEventListener('click', () => {
           if (playableVideos[i]) switchVideo(i);
         });
@@ -36,21 +50,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const dots = progressContainer.querySelectorAll('.hero-progress-dot');
-      dots.forEach(d => d.classList.remove('active'));
+      dots.forEach(d => {
+        d.classList.remove('active');
+        d.setAttribute('aria-pressed', 'false');
+      });
 
       currentVideo = index % allVideos.length;
 
       if (!playableVideos[currentVideo]) {
-        currentVideo = (currentVideo + 1) % allVideos.length;
+        var attempts = 0;
+        while (!playableVideos[currentVideo] && attempts < allVideos.length) {
+          currentVideo = (currentVideo + 1) % allVideos.length;
+          attempts++;
+        }
       }
 
       const vid = playableVideos[currentVideo] || allVideos[currentVideo];
       vid.currentTime = 0;
-      vid.playbackRate = 2.0;
+      vid.playbackRate = isSlowConnection ? 1.5 : 2.0;
       vid.classList.add('active');
       vid.play().catch(() => nextVideo());
 
-      if (dots[currentVideo]) dots[currentVideo].classList.add('active');
+      if (dots[currentVideo]) {
+        dots[currentVideo].classList.add('active');
+        dots[currentVideo].setAttribute('aria-pressed', 'true');
+      }
       videoTimer = setTimeout(nextVideo, VIDEO_DURATION);
     }
 
@@ -59,20 +83,28 @@ document.addEventListener('DOMContentLoaded', () => {
       switchVideo(next);
     }
 
+    function loadLazyVideos() {
+      var lazyVideos = allVideos.filter(function(v) { return v.hasAttribute('data-hero-lazy'); });
+      lazyVideos.slice(0, maxLazyVideos).forEach(function(vid, i) {
+        setTimeout(function() {
+          vid.addEventListener('canplay', function() {
+            var idx = allVideos.indexOf(vid);
+            if (idx >= 0 && !playableVideos[idx]) playableVideos[idx] = vid;
+          }, { once: true });
+          vid.load();
+        }, (i + 1) * lazyLoadDelay);
+      });
+    }
+
     function initHeroVideos() {
       buildProgress();
       allVideos.forEach(vid => vid.classList.remove('active'));
-
-      allVideos.forEach((vid, i) => {
-        vid.addEventListener('canplay', function() {
-          if (!playableVideos[i]) playableVideos[i] = vid;
-        }, { once: true });
-      });
 
       var firstVid = allVideos[0];
       firstVid.addEventListener('canplay', function() {
         playableVideos[0] = firstVid;
         startCarousel();
+        loadLazyVideos();
       }, { once: true });
 
       firstVid.addEventListener('error', function() {
@@ -82,26 +114,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
       firstVid.load();
 
-      allVideos.slice(1).forEach(function(vid, i) {
-        setTimeout(function() { vid.load(); }, (i + 1) * 800);
-      });
-
       setTimeout(function() {
-        if (playableVideos.length === 0) {
+        if (!playableVideos[0]) {
           playableVideos[0] = firstVid;
           startCarousel();
+          loadLazyVideos();
         }
-      }, 2000);
+      }, isSlowConnection ? 3500 : 2000);
     }
 
     function startCarousel() {
       var firstVid = allVideos[0];
-      firstVid.playbackRate = 2.0;
+      firstVid.playbackRate = isSlowConnection ? 1.5 : 2.0;
       firstVid.classList.add('active');
       firstVid.play().catch(() => {});
       const dots = progressContainer.querySelectorAll('.hero-progress-dot');
       if (dots[0]) dots[0].classList.add('active');
       videoTimer = setTimeout(nextVideo, VIDEO_DURATION);
+    }
+
+    var heroSection = document.getElementById('hero');
+    if (heroSection && 'IntersectionObserver' in window) {
+      var heroObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) {
+            allVideos.forEach(function(v) { v.pause(); });
+            clearTimeout(videoTimer);
+          } else if (playableVideos[currentVideo]) {
+            playableVideos[currentVideo].play().catch(function() {});
+            videoTimer = setTimeout(nextVideo, VIDEO_DURATION);
+          }
+        });
+      }, { threshold: 0.15 });
+      heroObserver.observe(heroSection);
     }
 
     initHeroVideos();
@@ -137,7 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // NAVBAR SCROLL EFFECT
   // ============================================
   const navHeader = document.getElementById('navHeader');
-  let lastScroll = 0;
 
   window.addEventListener('scroll', () => {
     const current = window.scrollY;
@@ -148,8 +192,67 @@ document.addEventListener('DOMContentLoaded', () => {
         navHeader.classList.remove('scrolled');
       }
     }
-    lastScroll = current;
-  });
+  }, { passive: true });
+
+  // ============================================
+  // MILITARY OFFERS CARD — flag replay on hover
+  // ============================================
+  const militaryCard = document.getElementById('militaryOffersCard');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playFlagAnimation = null;
+
+  if (militaryCard && !prefersReducedMotion) {
+    const flagStripes = militaryCard.querySelectorAll('.flag-stripe-anim');
+    const flagStars = militaryCard.querySelectorAll('.flag-star');
+
+    function resetFlagParts() {
+      flagStripes.forEach((stripe) => {
+        stripe.style.animation = 'none';
+        stripe.style.marginTop = '0';
+      });
+      flagStars.forEach((star) => {
+        star.style.animation = 'none';
+        star.style.transform = 'rotate(0deg)';
+      });
+    }
+
+    playFlagAnimation = function () {
+      militaryCard.classList.remove('flag-animate');
+      resetFlagParts();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          flagStripes.forEach((stripe) => {
+            stripe.style.removeProperty('animation');
+            stripe.style.removeProperty('margin-top');
+          });
+          flagStars.forEach((star) => {
+            star.style.removeProperty('animation');
+            star.style.removeProperty('transform');
+          });
+          militaryCard.classList.add('flag-animate');
+        });
+      });
+    };
+
+    militaryCard.addEventListener('mouseenter', playFlagAnimation);
+    militaryCard.addEventListener('focusin', playFlagAnimation);
+  }
+
+  function revealFadeElement(el) {
+    if (el.classList.contains('visible')) return;
+    el.classList.add('visible');
+    if (el === militaryCard && playFlagAnimation) {
+      requestAnimationFrame(() => playFlagAnimation());
+    }
+  }
+
+  function militaryCardInView() {
+    if (!militaryCard || militaryCard.classList.contains('visible')) return false;
+    const rect = militaryCard.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+    return visiblePx > 0 && visiblePx >= rect.height * 0.12;
+  }
 
   // ============================================
   // SCROLL ANIMATIONS (Intersection Observer)
@@ -160,13 +263,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          revealFadeElement(entry.target);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    }, {
+      threshold: [0, 0.05, 0.12, 0.2],
+      rootMargin: isMobile ? '0px 0px -8% 0px' : '0px 0px -5% 0px'
+    });
 
     fadeElements.forEach(el => observer.observe(el));
+  }
+
+  if (militaryCard) {
+    if (prefersReducedMotion) {
+      militaryCard.classList.add('visible');
+    } else {
+      const runIfInView = () => {
+        if (militaryCardInView()) {
+          revealFadeElement(militaryCard);
+          window.removeEventListener('scroll', runIfInView);
+        }
+      };
+      runIfInView();
+      window.addEventListener('load', runIfInView);
+      window.addEventListener('scroll', runIfInView, { passive: true });
+      setTimeout(runIfInView, 150);
+      setTimeout(runIfInView, 600);
+    }
   }
 
   // ============================================
@@ -190,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function animateCounter(el, target) {
-    const duration = 2000;
+    const duration = isMobile ? 1400 : 2000;
     const start = performance.now();
     const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
 
