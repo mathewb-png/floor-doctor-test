@@ -77,6 +77,41 @@ const jobs = [
     out: 'patio-stone-flagstone-walkway.webp',
     category: 'patio-stone',
   },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_pro-12-bb04eb6b-41f1-4d3f-a9b3-128f897d7db8.png',
+    out: 'vinyl-plank-apartment-kitchen.webp',
+    category: 'vinyl',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_pro-14-95615652-3565-4f46-b368-57e43221c20f.png',
+    out: 'vinyl-plank-striped-kitchen.webp',
+    category: 'vinyl',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_pro-15-58422f48-5934-41ab-bd38-aa79734516bb.png',
+    out: 'vinyl-plank-rustic-stairs.webp',
+    category: 'vinyl',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_pro-13-db0d6f4b-e00b-4480-92fc-879537b22af6.png',
+    out: 'carpet-basement-plank-transition.webp',
+    category: 'carpet',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_pro-16-3a76d469-c0ce-47a4-8a3d-d2e9fdcbe0d6.png',
+    out: 'carpet-theater-aisle.webp',
+    category: 'carpet',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_service-03-2dca2a54-44b0-4555-a57c-772f2e3c6a4e.png',
+    out: 'vinyl-plank-commercial-kitchen.webp',
+    category: 'vinyl',
+  },
+  {
+    src: 'c__Users_matcb_AppData_Roaming_Cursor_User_workspaceStorage_empty-window_images_slide-02-748076c3-6bcc-4c6e-90d1-77dc5f099229.png',
+    out: 'hardwood-living-dining.webp',
+    category: 'hardwood',
+  },
 ];
 
 async function run() {
