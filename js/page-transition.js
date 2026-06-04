@@ -22,7 +22,10 @@
     loader.classList.add('page-loader--active');
 
     setTimeout(function() {
-      window.location.href = link.getAttribute('href');
+      var href = link.getAttribute('href');
+      var resolver = document.createElement('a');
+      resolver.href = href;
+      window.location.href = resolver.href;
     }, 800);
   });
 })();

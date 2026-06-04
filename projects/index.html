@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){var R='floor-doctor-test',p=location.pathname.split('/').filter(Boolean),i=p.indexOf(R),b=i!==-1?'/'+R+'/':'/';window.SITE_BASE=b;if(i!==-1){var e=document.createElement('base');e.href=b;document.head.insertBefore(e,document.head.firstChild);}window.siteNavigate=function(u){var a=document.createElement('a');a.href=u;location.href=a.href;};})();</script>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Flooring Projects | The Floor Doctor Kingman, AZ - Portfolio</title>
+  <meta name="description" content="Browse 300+ completed flooring projects by The Floor Doctor in Kingman, AZ. Hardwood, tile, vinyl, laminate installations. See our craftsmanship.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thefloordoctor.co/projects">
+  <meta property="og:title" content="Flooring Projects Portfolio | The Floor Doctor Kingman, AZ">
+  <meta property="og:description" content="Browse 300+ completed flooring projects. Hardwood, tile, vinyl, laminate installations.">
+  <meta property="og:url" content="https://thefloordoctor.co/projects">
+  <meta property="og:image" content="https://thefloordoctor.co/img/logo-main.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-new.css">
+  <meta name="theme-color" content="#0a0a0a">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0 40px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      background: transparent;
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--red-accent);
+      color: var(--red-accent);
+      background: rgba(196, 30, 58, 0.05);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.7);
+    }
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 25px;
+      background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover .caption {
+      transform: translateY(0);
+    }
+    .caption h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .caption p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Transition -->
+  <div class="page-loader">
+    <div class="page-loader__tile"></div>
+    <div class="page-loader__tile"></div>
+    <div class="page-loader__tile"></div>
+    <div class="page-loader__tile"></div>
+    <div class="page-loader__tile"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav-header" id="navHeader">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo-main.png" alt="The Floor Doctor" class="nav-logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger-wrap">
+      <label>
+        <input type="checkbox" id="menuToggle">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="30" />
+          <path class="line--1" d="M0 40h62c13 0 6 28-4 18L35 35" />
+          <path class="line--2" d="M0 50h70" />
+          <path class="line--3" d="M0 60h62c13 0 6-28-4-18L35 65" />
+        </svg>
+      </label>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header page-header--tight">
+    <div class="container text-center">
+      <span class="section-tag">Portfolio</span>
+      <h1 class="section-title">Our Projects</h1>
+      <p class="section-desc">Explore our recent work across residential and commercial flooring installations.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hardwood">Hardwood</button>
+        <button class="filter-btn" data-filter="tile">Tile &amp; Stone</button>
+        <button class="filter-btn" data-filter="patio-stone">Patio Stone</button>
+        <button class="filter-btn" data-filter="carpet">Carpet</button>
+        <button class="filter-btn" data-filter="vinyl">Vinyl Plank</button>
+        <button class="filter-btn" data-filter="vinyl-tile">Vinyl Tile</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in" data-category="tile">
+          <img loading="lazy" src="img/tile-bathroom-master-suite.webp" alt="Master bathroom with large-format floor tile, linear wall tile, and pebble shower floor">
+          <div class="caption">
+            <h4>Master Bathroom Tile</h4>
+            <p>Residential - Floor, Wall &amp; Shower Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img loading="lazy" src="img/tile-bathroom-walk-in-shower.webp" alt="Walk-in shower with grey wall tile, mosaic floor, bench, and grab bars">
+          <div class="caption">
+            <h4>Walk-In Shower Tile</h4>
+            <p>Residential - Wall &amp; Mosaic Shower Floor</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img loading="lazy" src="img/tile-bathroom-shower-pebble-band.webp" alt="Walk-in shower with pebble mosaic floor, wall tile, and decorative pebble accent band">
+          <div class="caption">
+            <h4>Shower Tile &amp; Pebble Accent</h4>
+            <p>Residential - Bathroom Shower Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img loading="lazy" src="img/tile-bathroom-shower-mosaic-niche.webp" alt="Custom shower with mosaic floor tile, recessed niche, and textured wall tile">
+          <div class="caption">
+            <h4>Custom Shower Mosaic</h4>
+            <p>Residential - Bathroom Shower Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="tile">
+          <img loading="lazy" src="img/tile-bathroom-laundry-chevron.webp" alt="Laundry room with charcoal chevron backsplash and large-format grey floor tile">
+          <div class="caption">
+            <h4>Laundry Room Tile</h4>
+            <p>Residential - Chevron Backsplash &amp; Floor Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="patio-stone">
+          <img loading="lazy" src="img/patio-stone-flagstone-walkway.webp" alt="Outdoor flagstone patio walkway with natural stone pavers and decorative gravel border">
+          <div class="caption">
+            <h4>Flagstone Patio Walkway</h4>
+            <p>Outdoor - Patio Stone Work</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-commercial-showroom.webp" alt="Commercial vinyl tile flooring in a showroom with hexagonal lighting">
+          <div class="caption">
+            <h4>Commercial Vinyl Tile</h4>
+            <p>Commercial - Blue Vinyl Tile Flooring</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-commercial-gym-01.webp" alt="Blue vinyl tile gym floor installation">
+          <div class="caption">
+            <h4>Gym Vinyl Tile Floor</h4>
+            <p>Commercial - Vinyl Tile Installation</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-commercial-gym-02.webp" alt="Glossy blue vinyl tile flooring in a fitness studio">
+          <div class="caption">
+            <h4>Studio Vinyl Tile</h4>
+            <p>Commercial - High-Gloss Vinyl Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-commercial-platform.webp" alt="Blue vinyl tile floor with raised platform and steps">
+          <div class="caption">
+            <h4>Platform Vinyl Tile</h4>
+            <p>Commercial - Vinyl Tile With Steps</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-stairs.webp" alt="Stair risers finished with blue vinyl tile and rubber treads">
+          <div class="caption">
+            <h4>Stair Vinyl Tile</h4>
+            <p>Commercial - Vinyl Tile Stair Risers</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl-tile">
+          <img loading="lazy" src="img/vinyl-tile-accent-wall.webp" alt="Distressed blue vinyl tile accent wall installation">
+          <div class="caption">
+            <h4>Vinyl Tile Accent Wall</h4>
+            <p>Residential - Decorative Vinyl Tile</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img loading="lazy" src="img/hardwood-rustic-cabin.webp" alt="Wide plank hardwood flooring in a rustic log home">
+          <div class="caption">
+            <h4>Rustic Hardwood</h4>
+            <p>Residential - Wide Plank Hardwood</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img loading="lazy" src="img/hardwood-wide-plank.webp" alt="Light wide plank hardwood floor installation">
+          <div class="caption">
+            <h4>Wide Plank Hardwood</h4>
+            <p>Residential - Hardwood Flooring</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl">
+          <img loading="lazy" src="img/vinyl-plank-apartment-kitchen.webp" alt="Open apartment kitchen with light wood-look vinyl plank flooring">
+          <div class="caption">
+            <h4>Apartment Kitchen LVP</h4>
+            <p>Residential - Wood-Look Vinyl Plank</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl">
+          <img loading="lazy" src="img/vinyl-plank-striped-kitchen.webp" alt="Kitchen with horizontal striped grey vinyl plank flooring">
+          <div class="caption">
+            <h4>Striped Vinyl Plank</h4>
+            <p>Residential - Multi-Tone LVP</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="vinyl">
+          <img loading="lazy" src="img/vinyl-plank-rustic-stairs.webp" alt="Staircase and landing with rustic wood-look vinyl plank">
+          <div class="caption">
+            <h4>Rustic Stair LVP</h4>
+            <p>Residential - Stair Vinyl Plank</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="hardwood">
+          <img loading="lazy" src="img/hardwood-living-dining.webp" alt="Living and dining room with light hardwood plank flooring">
+          <div class="caption">
+            <h4>Living &amp; Dining Hardwood</h4>
+            <p>Residential - Hardwood Plank</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="carpet">
+          <img loading="lazy" src="img/carpet-basement-plank-transition.webp" alt="Basement with carpet, grey vinyl plank, and wood log feature">
+          <div class="caption">
+            <h4>Basement Carpet &amp; LVP</h4>
+            <p>Residential - Carpet &amp; Vinyl Plank</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="commercial">
+          <img loading="lazy" src="img/carpet-theater-aisle.webp" alt="Movie theater aisle with patterned commercial carpet and blue LED lighting">
+          <div class="caption">
+            <h4>Theater Carpet</h4>
+            <p>Commercial - Patterned Carpet</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="commercial">
+          <img loading="lazy" src="img/vinyl-plank-commercial-kitchen.webp" alt="Modern apartment kitchen with grey cabinets and wood-look vinyl plank floors">
+          <div class="caption">
+            <h4>Commercial Kitchen LVP</h4>
+            <p>Commercial - Wood-Look Vinyl Plank</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="carpet">
+          <img loading="lazy" src="img/latest_project_010.webp" alt="Bedroom wall-to-wall carpet installation">
+          <div class="caption">
+            <h4>Bedroom Carpet</h4>
+            <p>Residential - Wall-to-Wall Carpet</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="carpet">
+          <img loading="lazy" src="img/latest_project_050.webp" alt="Multi-tone plush carpet installation">
+          <div class="caption">
+            <h4>Plush Carpet</h4>
+            <p>Residential - Multi-Tone Carpet</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in" data-category="carpet">
+          <img loading="lazy" src="img/latest_project_05_10.webp" alt="Geometric patterned carpet on stairs">
+          <div class="caption">
+            <h4>Staircase Carpet</h4>
+            <p>Residential - Patterned Stair Carpet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="border-top: 1px solid var(--border-glass);">
+    <div class="container text-center">
+      <h2 class="section-title">Like What You See?</h2>
+      <p class="section-desc mx-auto" style="margin-bottom: 40px;">Let's discuss your project and make your flooring vision a reality.</p>
+      <button class="btn-cta" onclick="window.location.href='contact.html'">
+        <span class="shine"></span>
+        <span>Start Your Project</span>
+        <svg viewBox="0 0 13 12"><polyline points="2,7.1 6.5,11.1 11,7.1"/><line x1="6.5" y1="1.2" x2="6.5" y2="10.3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <canvas id="footer-particle-canvas" class="footer-particle-canvas" aria-hidden="true"></canvas>
+    <div class="container site-footer__inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link">
+            <img src="img/logo-main.png" alt="The Floor Doctor" class="footer-mascot">
+          </a>
+          <p>Professional flooring services proudly serving Kingman &amp; Bullhead AZ. Licensed, bonded, and committed to excellence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Installation</a></li>
+            <li><a href="services.html">Repair</a></li>
+            <li><a href="services.html">Maintenance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+19282792329">(928) 279-2329</a></li>
+            <li><a href="mailto:thefloordoctor@yahoo.com">thefloordoctor@yahoo.com</a></li>
+            <li><a href="https://maps.google.com/?q=3900+N+Stockton+Hill+Rd+Ste+G+Kingman+AZ+86409">3900 Stockton Hill Rd. Ste G, Kingman AZ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Floor Doctor. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/thefloordoctorkingmanaz" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.google.com/maps/place/The+Floor+Doctor/@35.2297,-114.0204,17z/" target="_blank" rel="noopener" aria-label="Google Maps" title="Google Maps"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></a>
+          <a href="https://www.bbb.org/us/az/kingman/profile/floor-coverings/the-floor-doctor-1126-1000122490" target="_blank" rel="noopener" aria-label="BBB Accredited Business" title="BBB"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3l7 3v5.5c0 4.5-3 8.5-7 9.8-4-1.3-7-5.3-7-9.8V6l7-3z"/><text x="12" y="14.5" text-anchor="middle" font-size="6" font-weight="700" font-family="Arial,Helvetica,sans-serif">BBB</text></svg></a>
+          <a href="https://www.mapquest.com/us/arizona/the-floor-doctor-514274136" target="_blank" rel="noopener" aria-label="MapQuest" title="MapQuest"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 6l-6-3-6 3v14l6 3 6-3 6 3 6-3V6l-6-3-6 3zm-6 11.3l-6-3V7.7l6 3v6.6zm2-13.4l6 3v6.6l-6-3V3.9zm8 3.5l6 3v6.6l-6 3v-9.6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/footer-particle-wave.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/page-transition.js" defer></script>
+  <script>
+    // Project filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+            item.style.opacity = '1';
+          } else {
+            item.style.opacity = '0';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+  </script>
+  <script async id="roomvoAssistant" type="text/javascript" data-locale="en-us" data-position="bottom-right" src="https://www.roomvo.com/static/scripts/b2b/common/assistant.js"></script>
+</body>
+</html>
