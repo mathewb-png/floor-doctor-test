@@ -1,0 +1,23 @@
+{
+  "name": "new-website",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build:images": "node scripts/compress-project-photos.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mathewb-png/floor-doctor-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mathewb-png/floor-doctor-test/issues"
+  },
+  "homepage": "https://github.com/mathewb-png/floor-doctor-test#readme",
+  "description": ""
+}

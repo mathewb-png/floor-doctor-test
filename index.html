@@ -33,11 +33,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://embedsocial.com">
   <link rel="preload" href="video/hero-7.mp4" as="video" type="video/mp4">
   <link rel="preload" href="css/style-new.css" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/style-new.css?v=32">
+  <link rel="stylesheet" href="css/style-new.css?v=48">
   <meta name="theme-color" content="#0a0a0a">
 
   <!-- Structured Data - LocalBusiness (aligned with on-page hero copy) -->
@@ -55,7 +56,7 @@
         "image": "https://thefloordoctor.co/img/logo-main.png",
         "description": "The Floor Doctor offers expert flooring installation, repair, and restoration in Kingman, AZ. Hardwood, tile, vinyl, laminate, carpet, and carpet binding. 40+ years experience. Licensed & Bonded ROC #364325. Free estimates.",
         "telephone": "+1-928-279-2329",
-        "email": "TheFloorDoctor@yahoo.com",
+        "email": "thefloordoctor@yahoo.com",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "3900 N Stockton Hill Rd, Suite G",
@@ -73,9 +74,15 @@
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "10:30",
             "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "11:00",
+            "closes": "16:00"
           }
         ],
         "priceRange": "$$",
@@ -135,6 +142,7 @@
     ]
   }
   </script>
+
 </head>
 <body>
 
@@ -149,16 +157,16 @@
 
   <!-- Navigation -->
   <header class="nav-header" id="navHeader">
-    <a href="index.html" class="nav-logo">
+    <a href="/" class="nav-logo">
       <img src="img/logo-main.png" alt="The Floor Doctor, flooring installation in Kingman, AZ" class="nav-logo-img">
     </a>
 
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="service-list.html">Services</a></li>
-      <li><a href="project-2col-v1.html">Projects</a></li>
-      <li><a href="about-us.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
 
     <div class="hamburger-wrap">
@@ -176,11 +184,11 @@
 
   <!-- Mobile Menu -->
   <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Home</a>
-    <a href="service-list.html">Services</a>
-    <a href="project-2col-v1.html">Projects</a>
-    <a href="about-us.html">About</a>
-    <a href="contact.html">Contact</a>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/projects">Projects</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
   </nav>
 
   <!-- Hero Section with Video Background -->
@@ -227,7 +235,7 @@
         </h1>
         <p class="hero-desc">Premium floors, expert installation, and a local team you can&nbsp;trust. 40+ years of flooring&nbsp;experience.</p>
         <div class="hero-actions">
-          <button class="btn-cta" type="button" onclick="window.location.href='contact.html'">
+          <button class="btn-cta" type="button" onclick="window.location.href='/contact'">
             <span class="shine" aria-hidden="true"></span>
             <span>Get Free Estimate</span>
             <svg viewBox="0 0 13 12" aria-hidden="true"><polyline points="2,6.1 6.5,10.1 11,6.1"/><line x1="6.5" y1="1.2" x2="6.5" y2="10.3"/></svg>
@@ -241,12 +249,18 @@
 
   <section class="trust-bar" aria-label="Flooring services and credentials">
     <div class="container trust-bar__inner">
-      <p class="trust-bar__services">Hardwood · Tile · Vinyl · Laminate · Carpet · Carpet Binding · Floor Repair</p>
+      <p class="trust-bar__services">Hardwood · Tile · Vinyl · Vinyl Tile · Laminate · Carpet · Carpet Binding · Floor Repair</p>
       <ul class="trust-bar__grid">
-        <li>40+ Years Experience</li>
-        <li>Licensed &amp; Bonded (ROC#&nbsp;364325)</li>
-        <li>Free Estimates</li>
-        <li>Serving Kingman &amp; Bullhead City</li>
+        <li class="trust-bar__item trust-bar__item--single">40+ Years Experience</li>
+        <li class="trust-bar__item trust-bar__item--stacked">
+          <span class="trust-bar__line">Licensed &amp; Bonded</span>
+          <span class="trust-bar__line trust-bar__line--sub">(ROC#&nbsp;364325)</span>
+        </li>
+        <li class="trust-bar__item trust-bar__item--single">Free Estimates</li>
+        <li class="trust-bar__item trust-bar__item--stacked">
+          <span class="trust-bar__line">Serving Kingman &amp;</span>
+          <span class="trust-bar__line trust-bar__line--sub">Bullhead City</span>
+        </li>
       </ul>
     </div>
   </section>
@@ -377,33 +391,33 @@
 
       <div class="projects-grid">
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_010.webp" alt="Project 1">
-          <div class="overlay"><h4>Hardwood Installation</h4></div>
+          <img loading="lazy" src="img/tile-bathroom-master-suite.webp" alt="Master bathroom tile installation with shower and vanity">
+          <div class="overlay"><h4>Master Bathroom Tile</h4></div>
         </div>
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_020.webp" alt="Project 2">
-          <div class="overlay"><h4>Tile Renovation</h4></div>
+          <img loading="lazy" src="img/tile-bathroom-walk-in-shower.webp" alt="Walk-in shower tile with mosaic floor and bench">
+          <div class="overlay"><h4>Walk-In Shower Tile</h4></div>
         </div>
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_030.webp" alt="Project 3">
-          <div class="overlay"><h4>Commercial Flooring</h4></div>
+          <img loading="lazy" src="img/tile-bathroom-laundry-chevron.webp" alt="Laundry room chevron backsplash and floor tile">
+          <div class="overlay"><h4>Laundry Room Tile</h4></div>
         </div>
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_050.webp" alt="Project 4">
-          <div class="overlay"><h4>Custom Stone Work</h4></div>
+          <img loading="lazy" src="img/vinyl-tile-commercial-gym-01.webp" alt="Blue vinyl tile gym floor">
+          <div class="overlay"><h4>Gym Vinyl Tile</h4></div>
         </div>
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_05_10.webp" alt="Project 5">
-          <div class="overlay"><h4>Residential Remodel</h4></div>
+          <img loading="lazy" src="img/vinyl-tile-accent-wall.webp" alt="Vinyl tile accent wall">
+          <div class="overlay"><h4>Vinyl Tile Accent Wall</h4></div>
         </div>
         <div class="project-card fade-in">
-          <img loading="lazy" src="img/latest_project_05_20.webp" alt="Project 6">
-          <div class="overlay"><h4>Luxury Vinyl Plank</h4></div>
+          <img loading="lazy" src="img/hardwood-wide-plank.webp" alt="Wide plank hardwood installation">
+          <div class="overlay"><h4>Wide Plank Hardwood</h4></div>
         </div>
       </div>
 
       <div style="text-align: center; margin-top: 50px;">
-        <a href="project-2col-v1.html" class="btn-outline">View All Projects</a>
+        <a href="/projects" class="btn-outline">View All Projects</a>
       </div>
     </div>
   </section>
@@ -548,7 +562,7 @@
               <strong class="offer-badge__title">Military Discount</strong>
               <p class="offer-badge__text">10% off for Veterans and Active Duty&nbsp;Members.</p>
             </div>
-            <a href="contact.html" class="btn-outline btn-outline--light">Learn More</a>
+            <a href="/contact" class="btn-outline btn-outline--light">Learn More</a>
           </div>
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
@@ -575,12 +589,42 @@
   </section>
 
 
+  <!-- Google Reviews (EmbedSocial widget) -->
+  <section class="google-reviews-section" id="google-reviews" aria-label="Google reviews">
+    <div class="container">
+      <div class="google-reviews-widget">
+        <div class="embedsocial-hashtag" data-ref="05ab707d51493ea0db9cbb566e0bfb4845e02ed9"></div>
+        <script>
+          (function (d, s, id) {
+            var js;
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = 'https://embedsocial.com/cdn/ht.js';
+            d.getElementsByTagName('head')[0].appendChild(js);
+          })(document, 'script', 'EmbedSocialHashtagScript');
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Review CTA -->
+  <section class="review-box" aria-labelledby="review-box-title">
+    <div class="container">
+      <div class="review-box__inner">
+        <h2 id="review-box-title">Happy with our work?</h2>
+        <p>Help our local business grow by leaving The Floor Doctor a quick Google&nbsp;review.</p>
+        <a class="review-btn" href="https://g.page/r/Cf5Jd3dkInN1EAE/review" target="_blank" rel="noopener noreferrer">Leave a Google Review</a>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA Section -->
   <section style="background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(196,30,58,0.05) 100%);">
     <div class="container text-center">
       <h2 class="section-title">Ready to Transform Your Floors?</h2>
       <p class="section-desc mx-auto" style="margin-bottom: 40px;">Get a free consultation and estimate. Let us bring your vision to&nbsp;life.</p>
-      <button class="btn-cta" onclick="window.location.href='contact.html'">
+      <button class="btn-cta" onclick="window.location.href='/contact'">
         <span class="shine"></span>
         <span>Schedule Consultation</span>
         <svg viewBox="0 0 13 12"><polyline points="2,7.1 6.5,11.1 11,7.1"/><line x1="6.5" y1="1.2" x2="6.5" y2="10.3"/></svg>
@@ -590,10 +634,11 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
+    <canvas id="footer-particle-canvas" class="footer-particle-canvas" aria-hidden="true"></canvas>
+    <div class="container site-footer__inner">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="footer-logo-link">
+          <a href="/" class="footer-logo-link">
             <img src="img/logo-main.png" alt="The Floor Doctor" class="footer-mascot">
           </a>
           <p>Professional flooring services proudly serving Kingman &amp; Bullhead AZ. Licensed, bonded, and committed to excellence.</p>
@@ -602,19 +647,19 @@
         <div class="footer-col">
           <h4>Services</h4>
           <ul>
-            <li><a href="service-list.html">Installation</a></li>
-            <li><a href="service-list.html">Repair</a></li>
-            <li><a href="service-list.html">Maintenance</a></li>
-            <li><a href="service-list.html">Consultation</a></li>
+            <li><a href="/services">Installation</a></li>
+            <li><a href="/services">Repair</a></li>
+            <li><a href="/services">Maintenance</a></li>
+            <li><a href="/services">Consultation</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="about-us.html">About Us</a></li>
-            <li><a href="project-2col-v1.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
 
@@ -622,7 +667,7 @@
           <h4>Contact</h4>
           <ul>
             <li><a href="tel:+19282792329">(928) 279-2329</a></li>
-            <li><a href="mailto:TheFloorDoctor@yahoo.com">TheFloorDoctor@yahoo.com</a></li>
+            <li><a href="mailto:thefloordoctor@yahoo.com">thefloordoctor@yahoo.com</a></li>
             <li><a href="https://maps.google.com/?q=3900+N+Stockton+Hill+Rd+Ste+G+Kingman+AZ+86409">3900 Stockton Hill Rd. Ste G, Kingman AZ</a></li>
           </ul>
         </div>
@@ -652,6 +697,7 @@
   <script async id="roomvoAssistant" type="text/javascript" data-locale="en-us" data-position="bottom-right" src="https://www.roomvo.com/static/scripts/b2b/common/assistant.js"></script>
 
   <!-- JavaScript -->
+  <script src="js/footer-particle-wave.js" defer></script>
   <script src="js/app.js?v=5" defer></script>
   <script src="js/page-transition.js" defer></script>
 </body>

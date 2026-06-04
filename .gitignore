@@ -15,8 +15,12 @@ php.ini
 # Logs
 *.log
 
-# Node (if added later)
+# Node
 node_modules/
+package-lock.json
+
+# Deploy artifacts
+floor-doctor-deploy.zip
 
 # Ignore raw/unoptimized uploads only (hero clips in video/ are deployed)
 video/*.mov

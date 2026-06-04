@@ -1,6 +1,28 @@
 # The Floor Doctor - Apache Config
 ErrorDocument 404 /404page.html
 
+# Clean URLs (extensionless) + legacy redirects
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Legacy / renamed URLs → clean paths
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^service-list\.html$ /services [R=301,L]
+  RewriteRule ^project-2col-v1\.html$ /projects [R=301,L]
+  RewriteRule ^about-us\.html$ /about [R=301,L]
+
+  # Redirect direct .html requests to extensionless URLs
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1? [R=301,L]
+
+  # Serve matching .html files for extensionless paths
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
 # Enable GZIP compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
@@ -33,7 +55,7 @@ AddType video/quicktime .mov
   Header set X-XSS-Protection "1; mode=block"
 </IfModule>
 
-# Force HTTPS (uncomment when SSL is active)
+# Force HTTPS (uncomment when SSL is active on Bluehost)
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
 # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
