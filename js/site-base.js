@@ -1,20 +1,26 @@
 /**
- * GitHub Pages project sites are served from /floor-doctor-test/ but the URL
- * often has no trailing slash, so relative links like projects.html resolve to
- * github.io/projects.html (404). Inject <base> when that path segment is present.
- *
- * IMPORTANT: This file must be inlined in <head> (see snippets/site-base-inline.html).
- * An external <script src="js/site-base.js"> will not load on extensionless index URLs.
+ * Sets document <base> for GitHub Pages (/floor-doctor-test/) and local dev (/)
+ * so assets and footer-particle-wave.js load from site root on every page.
  */
 (function () {
   var REPO = 'floor-doctor-test';
+  var host = window.location.hostname;
   var parts = window.location.pathname.split('/').filter(Boolean);
   var repoIndex = parts.indexOf(REPO);
-  var basePath = repoIndex !== -1 ? '/' + REPO + '/' : '/';
+  var basePath = '/';
+
+  if (host === '127.0.0.1' || host === 'localhost') {
+    basePath = '/';
+  } else if (repoIndex !== -1) {
+    basePath = '/' + REPO + '/';
+  }
 
   window.SITE_BASE = basePath;
 
-  if (repoIndex !== -1) {
+  var needsBase =
+    host === '127.0.0.1' || host === 'localhost' || repoIndex !== -1;
+
+  if (needsBase) {
     var base = document.createElement('base');
     base.href = basePath;
     document.head.insertBefore(base, document.head.firstChild);
